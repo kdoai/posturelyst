@@ -1,0 +1,32 @@
+# FastAPI and server
+fastapi==0.115.0
+uvicorn[standard]==0.34.0
+
+# Google ADK & Vertex AI
+google-adk==0.1.0
+google-cloud-aiplatform>=1.67.0,<2.0  # shared base for ADK & google-genai
+deprecated>=1.2.0  # Required by google-adk but not auto-installed
+
+# Google Cloud
+firebase-admin==6.6.0
+google-cloud-pubsub==2.23.0
+google-cloud-texttospeech==2.18.0
+
+# Google Generative AI (for TTS and Gemini)
+google-genai>=1.27.0  # allow resolver to pick compatible build
+google-generativeai>=0.8.0
+google-cloud-texttospeech>=2.16.0  # fallback TTS
+
+# Authentication
+python-jose[cryptography]==3.3.0
+python-multipart==0.0.18
+
+# Data validation
+pydantic==2.9.2
+pydantic-settings==2.6.1
+
+# Utilities
+python-dotenv==1.0.1
+
+# Logging and monitoring
+structlog==24.4.0

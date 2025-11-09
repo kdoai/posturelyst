@@ -1,0 +1,530 @@
+openapi: 3.1.0
+info:
+  title: Posturelyst API
+  description: AI-powered posture analysis and intervention API
+  version: 1.0.0
+  contact:
+    name: Posturelyst
+servers:
+  - url: https://posture-backend-xxxxx-an.a.run.app
+    description: Production (Cloud Run)
+  - url: http://localhost:8080
+    description: Local development
+
+paths:
+  /v1/events/degradation:
+    post:
+      summary: Submit posture degradation event
+      description: |
+        Receives a posture degradation event from the frontend, publishes it to Pub/Sub, and returns a `job_id`.
+        The multi-agent AI workflow runs asynchronously on the worker Cloud Run service; clients poll `/v1/alerts/{job_id}` for results.
+      tags:
+        - Events
+      security:
+        - FirebaseAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DegradationEvent'
+            example:
+              event_id: "evt-abc123"
+              ts: 1699999999000
+              user_id: "firebase-uid-123"
+              score:
+                now: 64
+                drop5min: -13
+                baselineP10: 71
+              metrics_now:
+                neckAngle: 26.4
+                shoulderDiff: 2.1
+                sittingMins: 72
+              metrics_prev:
+                neckAngle: 32.1
+              context:
+                timeOfDay: "afternoon"
+                dayOfWeek: "Wednesday"
+              prefs:
+                channelPref: ["notification", "audio"]
+                voicePref: "female"
+      responses:
+        '200':
+          description: Event accepted and processed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accepted:
+                    type: boolean
+                    example: true
+                  job_id:
+                    type: string
+                    example: "job-abc123def456"
+                  status:
+                    type: string
+                    example: "completed"
+        '400':
+          description: Bad request (invalid event data)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized (Firebase auth required)
+        '429':
+          description: Rate limit exceeded (100 requests/hour per user)
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /v1/alerts/{job_id}:
+    get:
+      summary: Get alert by job ID
+      description: Fetches a specific alert/intervention by its job ID
+      tags:
+        - Alerts
+      security:
+        - FirebaseAuth: []
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "job-abc123def456"
+      responses:
+        '200':
+          description: Alert found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Alert'
+        '404':
+          description: Alert not found
+        '500':
+          description: Internal server error
+
+  /v1/alerts/recent:
+    get:
+      summary: Get recent alerts
+      description: Fetches recent alerts for the authenticated user
+      tags:
+        - Alerts
+      security:
+        - FirebaseAuth: []
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+            maximum: 50
+      responses:
+        '200':
+          description: List of recent alerts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Alert'
+
+  /v1/improvements/plan/generate:
+    post:
+      summary: Generate improvement plan
+      description: Uses AI to generate a personalized 7-day improvement plan based on user history
+      tags:
+        - Improvements
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                uid:
+                  type: string
+                focus_area:
+                  type: string
+                  nullable: true
+                  description: Optional specific area to focus on
+                duration_weeks:
+                  type: integer
+                  default: 2
+              required:
+                - uid
+      responses:
+        '200':
+          description: Plan generated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImprovementPlan'
+
+  /v1/improvements/plan/active:
+    get:
+      summary: Get active improvement plan
+      description: Fetches the user's currently active improvement plan
+      tags:
+        - Improvements
+      parameters:
+        - name: uid
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Active plan (or null if none)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImprovementPlan'
+
+  /v1/improvements/habits/create:
+    post:
+      summary: Create habit
+      description: Creates a new habit to track
+      tags:
+        - Habits
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                uid:
+                  type: string
+                name:
+                  type: string
+                description:
+                  type: string
+                category:
+                  type: string
+                  enum: [ergonomic, exercise, break, awareness]
+                frequency:
+                  type: string
+                  enum: [daily, weekly, workdays]
+                  default: daily
+                reminder_time:
+                  type: string
+                  pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+                  default: "09:00"
+      responses:
+        '200':
+          description: Habit created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Habit'
+
+  /v1/improvements/habits/track:
+    post:
+      summary: Track habit completion
+      description: Records a habit completion for a specific date
+      tags:
+        - Habits
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                uid:
+                  type: string
+                habit_id:
+                  type: string
+                completion_date:
+                  type: string
+                  format: date
+                  nullable: true
+                notes:
+                  type: string
+                  nullable: true
+              required:
+                - uid
+                - habit_id
+      responses:
+        '200':
+          description: Completion tracked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HabitCompletion'
+
+components:
+  securitySchemes:
+    FirebaseAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Firebase ID token
+
+  schemas:
+    DegradationEvent:
+      type: object
+      required:
+        - event_id
+        - ts
+        - user_id
+        - score
+        - metrics_now
+        - context
+      properties:
+        event_id:
+          type: string
+          description: Unique event identifier for idempotency
+        ts:
+          type: integer
+          format: int64
+          description: Timestamp in milliseconds
+        user_id:
+          type: string
+          description: Firebase user ID
+        score:
+          $ref: '#/components/schemas/Score'
+        metrics_now:
+          $ref: '#/components/schemas/PostureMetrics'
+        metrics_prev:
+          $ref: '#/components/schemas/PostureMetrics'
+          nullable: true
+        context:
+          $ref: '#/components/schemas/EventContext'
+        prefs:
+          $ref: '#/components/schemas/UserPreferences'
+
+    Score:
+      type: object
+      required:
+        - now
+        - drop5min
+        - baselineP10
+      properties:
+        now:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 100
+          description: Current posture score
+        drop5min:
+          type: number
+          format: float
+          description: Score change over last 5 minutes
+        baselineP10:
+          type: number
+          format: float
+          description: 10th percentile baseline score
+
+    PostureMetrics:
+      type: object
+      properties:
+        neckAngle:
+          type: number
+          format: float
+          description: Neck angle in degrees
+        shoulderDiff:
+          type: number
+          format: float
+          description: Shoulder tilt difference
+        sittingMins:
+          type: number
+          format: float
+          description: Minutes sitting
+
+    EventContext:
+      type: object
+      properties:
+        timeOfDay:
+          type: string
+          enum: [morning, afternoon, evening, night]
+        dayOfWeek:
+          type: string
+
+    UserPreferences:
+      type: object
+      properties:
+        channelPref:
+          type: array
+          items:
+            type: string
+            enum: [notification, audio, visual]
+        voicePref:
+          type: string
+          enum: [male, female, neutral]
+
+    Alert:
+      type: object
+      required:
+        - job_id
+        - status
+        - priority
+        - cause
+        - confidence
+        - message
+      properties:
+        job_id:
+          type: string
+        status:
+          type: string
+          enum: [pending, processing, ready, fallback]
+        priority:
+          type: string
+          enum: [low, medium, high]
+        cause:
+          type: string
+          description: Root cause identifier
+        confidence:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+        evidence:
+          type: string
+          description: Evidence supporting the intervention
+        message:
+          type: string
+          description: Personalized intervention message
+        voice:
+          $ref: '#/components/schemas/Voice'
+          nullable: true
+        plan:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              title:
+                type: string
+        cooldown_min:
+          type: integer
+          description: Cooldown period in minutes
+        variant:
+          type: string
+          description: A/B test variant
+        created_at:
+          type: string
+          format: date-time
+        error_message:
+          type: string
+          nullable: true
+
+    Voice:
+      type: object
+      required:
+        - url
+        - lang
+      properties:
+        url:
+          type: string
+          format: uri
+          description: Signed URL to TTS audio (5-minute expiry)
+        lang:
+          type: string
+          example: "ja-JP"
+        duration_seconds:
+          type: number
+          format: float
+        transcript:
+          type: string
+
+    ImprovementPlan:
+      type: object
+      properties:
+        plan_id:
+          type: string
+        uid:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        focus_area:
+          type: string
+        duration_weeks:
+          type: integer
+        actions:
+          type: array
+          items:
+            $ref: '#/components/schemas/ActionItem'
+        created_at:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum: [active, completed, abandoned]
+
+    ActionItem:
+      type: object
+      properties:
+        action_id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+        day:
+          type: integer
+        completed:
+          type: boolean
+
+    Habit:
+      type: object
+      properties:
+        habit_id:
+          type: string
+        uid:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+          enum: [ergonomic, exercise, break, awareness]
+        frequency:
+          type: string
+          enum: [daily, weekly, workdays]
+        reminder_time:
+          type: string
+        active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+
+    HabitCompletion:
+      type: object
+      properties:
+        completion_id:
+          type: string
+        habit_id:
+          type: string
+        uid:
+          type: string
+        completion_date:
+          type: string
+          format: date
+        notes:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+
+    Error:
+      type: object
+      properties:
+        detail:
+          type: string
+          description: Error message

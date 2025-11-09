@@ -1,0 +1,7 @@
+{
+  "name": "posturelyst",
+  "description": "An AI-powered health coach that uses your webcam to analyze your posture, provide a real-time score, and offer gentle reminders and stretches to help you maintain a healthy posture throughout the day.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

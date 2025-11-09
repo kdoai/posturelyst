@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0" version="28.2.9">
+  <diagram name="Posturelyst Architecture" id="uttsWT-ytalaLpJ93FeL">
+    <mxGraphModel dx="3110" dy="1748" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-499" value="Posturelyst - User Flow &amp; Process" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=32;fontStyle=1;fontColor=#1A237E;" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="800" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-500" value="Phase 1: Discovery &amp; Onboarding" style="swimlane;whiteSpace=wrap;html=1;fontSize=18;fontStyle=1;fillColor=#E3F2FD;strokeColor=#1565C0;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="80" y="100" width="700" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-501" value="Step 1: Visit Landing Page" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#BBDEFB;strokeColor=#1976D2;strokeWidth=2;fontStyle=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-500">
+          <mxGeometry x="40" y="50" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-502" value="• User visits posturelyst.app&#xa;• Learns about features&#xa;• Sees benefits &amp; testimonials&#xa;• Clicks &quot;Get Started&quot; button&#xa;• Redirected to frontend app" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#E1F5FE;strokeColor=#01579B;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-500">
+          <mxGeometry x="350" y="50" width="320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-511" value="Phase 2: Camera Setup &amp; Calibration" style="swimlane;whiteSpace=wrap;html=1;fontSize=18;fontStyle=1;fillColor=#F3E5F5;strokeColor=#6A1B9A;strokeWidth=3;startSize=23;" vertex="1" parent="1">
+          <mxGeometry x="80" y="315" width="700" height="479" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-512" value="Step 3: Allow Webcam Access" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#E1BEE7;strokeColor=#6A1B9A;strokeWidth=2;fontStyle=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-511">
+          <mxGeometry x="40" y="160" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-513" value="• Browser prompts for camera access&#xa;• User clicks &quot;Allow&quot;&#xa;• Camera feed appears on screen&#xa;• MediaPipe initializes&#xa;• Real-time pose detection starts" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#F3E5F5;strokeColor=#4A148C;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-511">
+          <mxGeometry x="350" y="150" width="320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-514" value="Step 4: Adjust Settings (Optional)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#CE93D8;strokeColor=#6A1B9A;strokeWidth=2;fontStyle=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-511">
+          <mxGeometry x="40" y="260" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-515" value="• Navigate to Settings page&#xa;• Configure detection thresholds&#xa;• Set nudge frequency preferences&#xa;• Choose notification style (visual/audio)&#xa;• Adjust sensitivity levels&#xa;• Save preferences" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#F3E5F5;strokeColor=#4A148C;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-511">
+          <mxGeometry x="350" y="245" width="320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-516" value="Step 5: Initial Posture Calibration" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#BA68C8;strokeColor=#6A1B9A;strokeWidth=2;fontStyle=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-511">
+          <mxGeometry x="40" y="370" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-517" value="• Sit in optimal upright position&#xa;• Align shoulders, neck, and back&#xa;• Click &quot;Start Analysis&quot; button&#xa;• System captures baseline posture&#xa;• Good posture reference established&#xa;• Ready for continuous monitoring" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#F3E5F5;strokeColor=#4A148C;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-511">
+          <mxGeometry x="350" y="355" width="320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-518" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#6A1B9A;fontSize=12;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;dashPattern=8 8;" edge="1" parent="c-ws8CdjGpjU-ufqhDJq-511" source="c-ws8CdjGpjU-ufqhDJq-512" target="c-ws8CdjGpjU-ufqhDJq-514">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-519" value="Optional" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=2;backgroundColor=#F3E5F5;" vertex="1" connectable="0" parent="c-ws8CdjGpjU-ufqhDJq-518">
+          <mxGeometry x="-0.1" y="1" relative="1" as="geometry">
+            <mxPoint x="-1" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-520" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#6A1B9A;fontSize=12;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="c-ws8CdjGpjU-ufqhDJq-511" source="c-ws8CdjGpjU-ufqhDJq-514" target="c-ws8CdjGpjU-ufqhDJq-516">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-521" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#6A1B9A;fontSize=12;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=4 4;" edge="1" parent="c-ws8CdjGpjU-ufqhDJq-511" source="c-ws8CdjGpjU-ufqhDJq-512" target="c-ws8CdjGpjU-ufqhDJq-516">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="20" y="190" />
+              <mxPoint x="20" y="400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-522" value="Skip Settings" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;fontStyle=2;backgroundColor=#F3E5F5;" vertex="1" connectable="0" parent="c-ws8CdjGpjU-ufqhDJq-521">
+          <mxGeometry x="-0.1" y="1" relative="1" as="geometry">
+            <mxPoint x="9" y="-43" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-505" value="Step 2: Sign In with Google" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontStyle=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-511">
+          <mxGeometry x="40" y="60" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-509" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#1976D2;fontSize=12;endArrow=block;endFill=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="c-ws8CdjGpjU-ufqhDJq-511" source="c-ws8CdjGpjU-ufqhDJq-505" target="c-ws8CdjGpjU-ufqhDJq-512">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="180" y="130" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-510" value="Click Sign In" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;backgroundColor=#E3F2FD;" vertex="1" connectable="0" parent="c-ws8CdjGpjU-ufqhDJq-509">
+          <mxGeometry x="-0.1" y="1" relative="1" as="geometry">
+            <mxPoint x="-1" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-506" value="• User selects Google account&lt;br&gt;• Grants necessary permissions&lt;br&gt;• Authenticated and redirected to dashboard" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=light-dark(#f3e5f5, #392f3f);strokeColor=#9673a6;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-511">
+          <mxGeometry x="350" y="60" width="320" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-523" value="Phase 3: Active Monitoring &amp; Working" style="swimlane;whiteSpace=wrap;html=1;fontSize=18;fontStyle=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="840" y="100" width="700" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-524" value="Step 6: Work Normally" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#A5D6A7;strokeColor=#388E3C;strokeWidth=2;fontStyle=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-523">
+          <mxGeometry x="40" y="50" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-576" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="c-ws8CdjGpjU-ufqhDJq-523" source="c-ws8CdjGpjU-ufqhDJq-525" target="c-ws8CdjGpjU-ufqhDJq-527">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-525" value="• Continue regular work activities&#xa;• System monitors posture continuously&#xa;• MediaPipe tracks 33 body landmarks&#xa;• Analysis runs in background&#xa;• No performance impact on work&#xa;• Visual indicator shows status" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#E8F5E9;strokeColor=#1B5E20;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-523">
+          <mxGeometry x="350" y="35" width="320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-526" value="Step 7: Posture Degradation Detected" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#81C784;strokeColor=#388E3C;strokeWidth=2;fontStyle=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-523">
+          <mxGeometry x="40" y="170" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-527" value="• System detects posture decline&#xa;• Event sent to backend API&#xa;• Multi-agent analysis begins&#xa;  - Root cause identification&#xa;  - Safety content check&#xa;  - Personalized nudge generation&#xa;• Audio generated via TTS&#xa;• Cached in Cloud Storage" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#E8F5E9;strokeColor=#1B5E20;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-523">
+          <mxGeometry x="350" y="140" width="320" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-528" value="Step 8: Receive Gentle Nudge" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#66BB6A;strokeColor=#388E3C;strokeWidth=2;fontStyle=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-523">
+          <mxGeometry x="40" y="290" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-529" value="• Real-time notification appears&#xa;• Personalized message displayed&#xa;• Audio plays (if enabled)&#xa;• Actionable correction tips shown&#xa;• User adjusts posture&#xa;• Nudge logged to history&#xa;• Improvement plan updated" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#E8F5E9;strokeColor=#1B5E20;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-523">
+          <mxGeometry x="350" y="280" width="320" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-530" value="Step 9: Re-calibrate (If Needed)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#4CAF50;strokeColor=#388E3C;strokeWidth=2;fontStyle=1;dashed=1;dashPattern=8 8;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-523">
+          <mxGeometry x="40" y="390" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-531" value="If camera repositioned:&#xa;Click &quot;Calibrate&quot; to reset baseline" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=10;fontStyle=2;fillColor=light-dark(#e8f5e9, #211c00);strokeColor=light-dark(#4f8453, #954f00);" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-523">
+          <mxGeometry x="350" y="400" width="320" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-532" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#388E3C;fontSize=12;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="c-ws8CdjGpjU-ufqhDJq-523" source="c-ws8CdjGpjU-ufqhDJq-524" target="c-ws8CdjGpjU-ufqhDJq-526">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-533" value="Posture declines" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;backgroundColor=#E8F5E9;" vertex="1" connectable="0" parent="c-ws8CdjGpjU-ufqhDJq-532">
+          <mxGeometry x="-0.1" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-534" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#388E3C;fontSize=12;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="c-ws8CdjGpjU-ufqhDJq-523" source="c-ws8CdjGpjU-ufqhDJq-526" target="c-ws8CdjGpjU-ufqhDJq-528">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-535" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#388E3C;fontSize=12;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=4 4;" edge="1" parent="c-ws8CdjGpjU-ufqhDJq-523" source="c-ws8CdjGpjU-ufqhDJq-528" target="c-ws8CdjGpjU-ufqhDJq-524">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="20" y="320" />
+              <mxPoint x="20" y="80" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-536" value="Continue" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontStyle=1;backgroundColor=#E8F5E9;" vertex="1" connectable="0" parent="c-ws8CdjGpjU-ufqhDJq-535">
+          <mxGeometry x="-0.1" y="1" relative="1" as="geometry">
+            <mxPoint x="11" y="-74" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-537" value="Phase 4: Session Control &amp; Review" style="swimlane;whiteSpace=wrap;html=1;fontSize=18;fontStyle=1;fillColor=#FFF3E0;strokeColor=#EF6C00;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="840" y="640" width="700" height="490" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-538" value="Step 10: Stop/Pause Analysis" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#FFE0B2;strokeColor=#EF6C00;strokeWidth=2;fontStyle=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-537">
+          <mxGeometry x="40" y="50" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-539" value="• Click &quot;Stop Analysis&quot; button&#xa;• Session ends and saves&#xa;• Summary statistics displayed&#xa;• Session data written to Firestore&#xa;• Camera stream stops&#xa;• Ready for next session" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#FFF3E0;strokeColor=#E65100;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-537">
+          <mxGeometry x="350" y="35" width="320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-540" value="Step 11: Review History" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#FFCC80;strokeColor=#EF6C00;strokeWidth=2;fontStyle=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-537">
+          <mxGeometry x="40" y="160" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-541" value="• Navigate to History page&#xa;• View past nudges &amp; timestamps&#xa;• See posture degradation patterns&#xa;• Analyze trends over time&#xa;• Identify problem areas&#xa;• Filter by date/type" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#FFF3E0;strokeColor=#E65100;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-537">
+          <mxGeometry x="350" y="145" width="320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-542" value="Step 12: Review Sessions" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#FFB74D;strokeColor=#EF6C00;strokeWidth=2;fontStyle=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-537">
+          <mxGeometry x="40" y="270" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-543" value="• View all work sessions&#xa;• See session duration&#xa;• Check posture quality scores&#xa;• Compare session performance&#xa;• Identify best practices&#xa;• Track consistency" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#FFF3E0;strokeColor=#E65100;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-537">
+          <mxGeometry x="350" y="255" width="320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-544" value="Step 13: Check Improvement Plan" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#FFA726;strokeColor=#EF6C00;strokeWidth=2;fontStyle=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-537">
+          <mxGeometry x="40" y="380" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-545" value="• View AI-generated improvement plan&#xa;• See personalized recommendations&#xa;• Track progress toward goals&#xa;• Identify improvement opportunities&#xa;• Follow actionable steps&#xa;• Celebrate milestones" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#FFF3E0;strokeColor=#E65100;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-537">
+          <mxGeometry x="350" y="365" width="320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-546" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#EF6C00;fontSize=12;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="c-ws8CdjGpjU-ufqhDJq-537" source="c-ws8CdjGpjU-ufqhDJq-538" target="c-ws8CdjGpjU-ufqhDJq-540">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-547" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#EF6C00;fontSize=12;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;dashPattern=8 8;" edge="1" parent="c-ws8CdjGpjU-ufqhDJq-537" source="c-ws8CdjGpjU-ufqhDJq-540" target="c-ws8CdjGpjU-ufqhDJq-542">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-548" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#EF6C00;fontSize=12;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;dashPattern=8 8;" edge="1" parent="c-ws8CdjGpjU-ufqhDJq-537" source="c-ws8CdjGpjU-ufqhDJq-542" target="c-ws8CdjGpjU-ufqhDJq-544">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-549" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=4;strokeColor=#0D47A1;fontSize=12;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c-ws8CdjGpjU-ufqhDJq-500" target="c-ws8CdjGpjU-ufqhDJq-511">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-550" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=4;strokeColor=#1B5E20;fontSize=12;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c-ws8CdjGpjU-ufqhDJq-511" target="c-ws8CdjGpjU-ufqhDJq-523">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-551" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=4;strokeColor=#E65100;fontSize=12;endArrow=block;endFill=1;entryX=0.484;entryY=-0.003;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" target="c-ws8CdjGpjU-ufqhDJq-537">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1180" y="600" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-552" value="Legend" style="swimlane;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fillColor=#FAFAFA;strokeColor=#424242;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="849" width="700" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-553" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=3;strokeColor=#1976D2;endArrow=block;endFill=1;" edge="1" parent="c-ws8CdjGpjU-ufqhDJq-552">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="40" as="sourcePoint" />
+            <mxPoint x="120" y="40" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-554" value="Required Step" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=12;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-552">
+          <mxGeometry x="140" y="30" width="150" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-555" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=3;strokeColor=#6A1B9A;endArrow=block;endFill=1;dashed=1;dashPattern=8 8;" edge="1" parent="c-ws8CdjGpjU-ufqhDJq-552">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="80" as="sourcePoint" />
+            <mxPoint x="120" y="80" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-556" value="Optional Step" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=12;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-552">
+          <mxGeometry x="140" y="70" width="150" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-557" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#388E3C;endArrow=block;endFill=1;dashed=1;dashPattern=4 4;" edge="1" parent="c-ws8CdjGpjU-ufqhDJq-552">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="120" as="sourcePoint" />
+            <mxPoint x="120" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-558" value="Loop/Return Flow" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=12;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-552">
+          <mxGeometry x="140" y="110" width="150" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-559" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;strokeWidth=2;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-552">
+          <mxGeometry x="380" y="30" width="80" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-560" value="Phase Container" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=12;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-552">
+          <mxGeometry x="480" y="35" width="150" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-561" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5FE;strokeColor=#01579B;strokeWidth=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-552">
+          <mxGeometry x="380" y="80" width="80" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-562" value="Detail Box" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=12;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-552">
+          <mxGeometry x="480" y="85" width="150" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-563" value="Key System Features" style="swimlane;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fillColor=#E0F2F1;strokeColor=#00695C;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1079" width="700" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-564" value="✓ Real-time MediaPipe pose detection (33 landmarks)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-563">
+          <mxGeometry x="30" y="40" width="640" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-565" value="✓ Multi-agent AI analysis (Cause Analyst, Safety Checker, Nudge Agent)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-563">
+          <mxGeometry x="30" y="70" width="640" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-566" value="✓ Personalized gentle nudges with AI-generated audio (Gemini TTS)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-563">
+          <mxGeometry x="30" y="100" width="640" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-567" value="✓ Comprehensive history tracking &amp; session analytics" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-563">
+          <mxGeometry x="30" y="130" width="640" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-568" value="✓ AI-powered improvement plans with actionable recommendations" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-563">
+          <mxGeometry x="30" y="160" width="640" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-569" value="✓ Privacy-first: All video processing happens locally in browser" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-563">
+          <mxGeometry x="30" y="190" width="640" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-570" value="✓ Cloud-based backend for scalable, reliable nudge generation" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-563">
+          <mxGeometry x="30" y="220" width="640" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-571" value="User Benefits &amp; Outcomes" style="swimlane;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fillColor=#FFF9C4;strokeColor=#F9A825;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="840" y="1179" width="700" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-572" value="✓ Reduce back, neck, and shoulder pain from poor posture" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-571">
+          <mxGeometry x="30" y="40" width="640" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-573" value="✓ Build awareness and lasting good posture habits" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-571">
+          <mxGeometry x="30" y="70" width="640" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-574" value="✓ Increase productivity and focus with better ergonomics" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-571">
+          <mxGeometry x="30" y="100" width="640" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c-ws8CdjGpjU-ufqhDJq-575" value="✓ Track progress and see measurable improvements over time" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;" vertex="1" parent="c-ws8CdjGpjU-ufqhDJq-571">
+          <mxGeometry x="30" y="130" width="640" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is authenticated and owns the document
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // Users collection
+    match /users/{userId} {
+      // User can read and write their own document
+      allow read, write: if isOwner(userId);
+
+      // Alerts subcollection
+      match /alerts/{jobId} {
+        // User can read and write their own alerts
+        allow read, write: if isOwner(userId);
+      }
+
+      // Feedback subcollection
+      match /feedback/{jobId} {
+        // User can read and write their own feedback
+        allow read, write: if isOwner(userId);
+      }
+
+      // Daily stats subcollection
+      match /stats_daily/{date} {
+        // User can read their own stats
+        allow read: if isOwner(userId);
+        // Only backend can write stats (no direct write from client)
+        allow write: if false;
+      }
+
+      // Posture sessions subcollection
+      match /posture_sessions/{sessionId} {
+        // User can read and write their own sessions
+        allow read, write: if isOwner(userId);
+      }
+
+      // Improvement plans subcollection
+      match /improvement_plans/{planId} {
+        // User can read and write their own improvement plans
+        allow read, write: if isOwner(userId);
+      }
+
+      // Habits subcollection
+      match /habits/{habitId} {
+        // User can read and write their own habits
+        allow read, write: if isOwner(userId);
+      }
+
+      // Habit completions subcollection
+      match /habit_completions/{completionId} {
+        // User can read and write their own habit completions
+        allow read, write: if isOwner(userId);
+      }
+    }
+  }
+}

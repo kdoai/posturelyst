@@ -1,0 +1,98 @@
+# Cloud Build configuration for backend
+# Deploys Python/FastAPI backend to Cloud Run
+
+steps:
+  # Build the container image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'gcr.io/$PROJECT_ID/posture-backend:$BUILD_ID'
+      - '-t'
+      - 'gcr.io/$PROJECT_ID/posture-backend:latest'
+      - '.'
+
+  # Push the container image to Container Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'gcr.io/$PROJECT_ID/posture-backend:$BUILD_ID'
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'gcr.io/$PROJECT_ID/posture-backend:latest'
+
+  # Deploy API service to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'posture-backend'
+      - '--image'
+      - 'gcr.io/$PROJECT_ID/posture-backend:$BUILD_ID'
+      - '--region'
+      - 'asia-northeast1'
+      - '--platform'
+      - 'managed'
+      - '--allow-unauthenticated'
+      - '--memory'
+      - '512Mi'
+      - '--cpu'
+      - '1'
+      - '--timeout'
+      - '300'
+      - '--concurrency'
+      - '80'
+      - '--min-instances'
+      - '0'
+      - '--max-instances'
+      - '10'
+      - '--set-env-vars'
+      - 'ENVIRONMENT=production,GCP_PROJECT_ID=$PROJECT_ID,SERVICE_TARGET=api'
+      - '--set-secrets'
+      - 'GEMINI_API_KEY=gemini-api-key:latest,FIREBASE_CREDENTIALS_PATH=firebase-admin-key:latest'
+
+  # Deploy Worker service to Cloud Run (private, for Pub/Sub push only)
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'posture-backend-worker'
+      - '--image'
+      - 'gcr.io/$PROJECT_ID/posture-backend:$BUILD_ID'
+      - '--region'
+      - 'asia-northeast1'
+      - '--platform'
+      - 'managed'
+      - '--no-allow-unauthenticated'
+      - '--ingress'
+      - 'internal-and-cloud-load-balancing'
+      - '--memory'
+      - '512Mi'
+      - '--cpu'
+      - '1'
+      - '--timeout'
+      - '60'
+      - '--concurrency'
+      - '40'
+      - '--min-instances'
+      - '0'
+      - '--max-instances'
+      - '5'
+      - '--set-env-vars'
+      - 'ENVIRONMENT=production,GCP_PROJECT_ID=$PROJECT_ID,SERVICE_TARGET=worker,PUBSUB_SERVICE_ACCOUNT=pubsub-push-invoker@posturelyst.iam.gserviceaccount.com,PUBSUB_PUSH_AUDIENCE=https://posture-backend-worker-xxxxx-an.a.run.app/v1/events/degradation/push'
+      - '--set-secrets'
+      - 'GEMINI_API_KEY=gemini-api-key:latest,FIREBASE_CREDENTIALS_PATH=firebase-admin-key:latest'
+
+images:
+  - 'gcr.io/$PROJECT_ID/posture-backend:$BUILD_ID'
+  - 'gcr.io/$PROJECT_ID/posture-backend:latest'
+
+options:
+  machineType: 'N1_HIGHCPU_8'
+  logging: CLOUD_LOGGING_ONLY
+
+timeout: '2400s'  # 40 minutes to handle large dependencies
